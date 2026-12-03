@@ -832,6 +832,8 @@
               <option value="old-eximo">eximo</option>
               <option value="old-eximopt">eximo ポイ活</option>
               <option value="old-irumo">irumo</option>
+              <option value="old-ahamo">ahamo（旧料金）</option>
+              <option value="old-mini">ドコモmini</option>
               <option value="old-5gpremia">5Gギガホ プレミア</option>
               <option value="old-5glite">5Gギガライト</option>
               <option value="old-5ggigaho">5Gギガホ</option>
@@ -1552,6 +1554,8 @@
       'old-eximo': [{ value: 'old-eximo-1', text: '~1GB' }, { value: 'old-eximo-2', text: '1~3GB' }, { value: 'old-eximo-3', text: '3GB~' }],
       'old-eximopt': [{ value: 'old-eximopt-1', text: '無制限' }],
       'old-irumo': [{ value: 'old-irumo-1', text: '0.5GB' }, { value: 'old-irumo-2', text: '3GB' }, { value: 'old-irumo-3', text: '6GB' }, { value: 'old-irumo-4', text: '9GB' }],
+      'old-ahamo': [{ value: 'old-ahamo-1', text: '30GB' }, { value: 'old-ahamo-2', text: '110GB（大盛り適用）' }],
+      'old-mini': [{ value: 'old-mini-1', text: '4GB' }, { value: 'old-mini-2', text: '10GB' }],
       'old-5gpremia': [{ value: 'old-5gpremia-1', text: '~3GB' }, { value: 'old-5gpremia-2', text: '3GB~' }],
       'old-5glite': [{ value: 'old-5glite-1', text: '~1GB' }, { value: 'old-5glite-2', text: '1~3GB' }, { value: 'old-5glite-3', text: '3~5GB' }, { value: 'old-5glite-4', text: '5~7GB' }],
       'old-5ggigaho': [{ value: 'old-5ggigaho-1', text: '無制限' }],
@@ -1571,6 +1575,8 @@
       'old-eximo-1': 4565, 'old-eximo-2': 5665, 'old-eximo-3': 7315,
       'old-eximopt-1': 10615,
       'old-irumo-1': 550, 'old-irumo-2': 2167, 'old-irumo-3': 2827, 'old-irumo-4': 3377,
+      'old-ahamo-1': 2970, 'old-ahamo-2': 4950,
+      'old-mini-1': 2750, 'old-mini-2': 3850,
       'old-5gpremia-1': 5665, 'old-5gpremia-2': 7315,
       'old-5glite-1': 3465, 'old-5glite-2': 4565, 'old-5glite-3': 5665, 'old-5glite-4': 6765,
       'old-5ggigaho-1': 8415,
@@ -1598,6 +1604,8 @@
       'old-eximo': { family: [550, 1100], user: [], card: [187], net: 1100, ene: null },
       'old-eximopt': { family: [550, 1100], user: [], card: [187], net: 1100, ene: null },
       'old-irumo': { family: [], user: [], card: [187], net: 1100, ene: null },
+      'old-ahamo': { family: [], user: [], card: [], net: null, ene: null },
+      'old-mini': { family: [], user: [], card: [220, 550], net: 1210, ene: 110 },
       'old-5gpremia': { family: [550, 1100], user: [], card: [187], net: 1100, ene: null },
       'old-5glite': { family: [550, 1100], user: [], card: [187], net: 1100, ene: null },
       'old-5ggigaho': { family: [550, 1100], user: [], card: [187], net: 1100, ene: null },
@@ -1977,10 +1985,11 @@
         if (opMail) { opMail.checked = false; opMail.disabled = true; }
         if (opAhTel) { opAhTel.checked = false; opAhTel.disabled = true; }
         if (opAhPt) { opAhPt.checked = false; opAhPt.disabled = true; }
-      } else if (planSelect.value === 'mini2') {
+      } else if (planSelect.value === 'mini2' || planSelect.value === 'old-mini') {
         if (opAhTel) { opAhTel.checked = false; opAhTel.disabled = true; }
         if (opAhPt) { opAhPt.checked = false; opAhPt.disabled = true; }
-      } else if (planSelect.value === 'ahamo2') {
+      } else if (planSelect.value === 'ahamo2' || planSelect.value === 'old-ahamo') {
+        // 旧ahamo（受付終了）も現行ahamoと同じオプション構成（大盛りは容量「110GB（大盛り適用）」で表現）
         if (op5mTel) { op5mTel.checked = false; op5mTel.disabled = true; }
         if (opEdTel) { opEdTel.checked = false; opEdTel.disabled = true; }
         if (opMail) { opMail.checked = false; opMail.disabled = true; }
