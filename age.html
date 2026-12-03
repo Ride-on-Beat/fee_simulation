@@ -264,6 +264,7 @@
       au: "#f57c00",
       UQ: "#7b1fa2",
       softbank: "#9e9e9e",
+      Ymobile: "#ff3d3f",
       Rakuten: "#ff00a7",
     };
     const carrierBgColor = {
@@ -271,6 +272,7 @@
       au: "#fff3e6",
       UQ: "#f3e8fb",
       softbank: "#f5f5f5",
+      Ymobile: "#fff6ef",
       Rakuten: "#ffe9ef",
     };
 
@@ -339,12 +341,47 @@
         memo: "5分通話無料, 24時間通話無料が￥1,100<br>au PAYカードお支払い割はauじぶん銀行お支払いで代替でも割引適用"
       },
       {
+        carrier: "UQ", carrierLabel: "UQ mobile", plan: "UQ親子応援割（コミコミプランバリュー）",
+        ageMin: 5, ageMax: 18, ageLabel: "5~18歳",
+        strages: [{ giga: "35GB", price: 2068 }],
+        discounts: { family: [], card: [], net: null },
+        deadline: "加入翌月から1年間",
+        memo: "上記月額はUQ親子応援割（▲￥1,100）とコミコミおトク割（13ヶ月間▲￥660）併用時（基本￥3,828）<br>「親子応援プラン」として毎月の35GBとは別に300GBをプレゼント（受け取りから3年間有効）<br>14ヶ月目以降はau PAY ゴールドカード支払いで￥3,168、それ以外は￥3,828<br>10分以内の国内通話かけ放題付き<br>2026年11月19日受付開始<br><br>【備考】子どもと同一の家族セット割グループに加入した家族も、コミコミプランバリュー / トクトクプラン2の加入で同じく月額▲￥1,100になります"
+      },
+      {
+        carrier: "UQ", carrierLabel: "UQ mobile", plan: "UQ親子応援割（トクトクプラン2）",
+        ageMin: 5, ageMax: 18, ageLabel: "5~18歳",
+        strages: [{ giga: "~5GB", price: 1848 }, { giga: "5~30GB", price: 2948 }],
+        discounts: { family: [{ tier: 1, value: 550 }], card: [{ tier: 1, value: 220 }], net: 1100 },
+        exclusiveFamilyNet: true,
+        deadline: "加入翌月から1年間",
+        memo: "上記月額はUQ親子応援割適用後（~5GB：基本￥2,948－▲￥1,100 / 5~30GB：基本￥4,048－▲￥1,100）<br>2年目以降は通常料金<br>家族セット割と自宅セット割は併用不可<br>2026年11月19日受付開始<br><br>【備考】子どもと同一の家族セット割グループに加入した家族も、コミコミプランバリュー / トクトクプラン2の加入で同じく月額▲￥1,100になります"
+      },
+      {
         carrier: "softbank", carrierLabel: "softbank", plan: "スマホデビュープラン",
         ageMin: 5, ageMax: 18, ageLabel: "5~18歳（ガラケーからの乗り換え / 機種変更を除く）",
         strages: [{ giga: "4GB", price: 1078 }, { giga: "20GB", price: 2728 }],
         discounts: { family: [], card: [], net: null },
         deadline: "13ヶ月間",
         memo: "新規またはガラケーからの乗り換え / 機種変更のみ受付<br>14ヶ月目以降は4GBで￥2,596, 20GBで￥4,246<br>新みんな家族割カウント対象"
+      },
+      {
+        carrier: "Ymobile", carrierLabel: "Y! mobile", plan: "ワイモバ親子割（シンプル3 M）",
+        ageMin: 5, ageMax: 18, ageLabel: "5~18歳",
+        strages: [{ giga: "30GB", price: 3278 }, { giga: "35GB（データ増量オプション）", price: 3828 }],
+        discounts: { family: [{ tier: 1, value: 1100 }], card: [{ tier: 1, value: 330 }, { tier: 2, value: 550 }], net: 1650 },
+        exclusiveFamilyNet: true,
+        deadline: "適用月から13ヶ月間",
+        memo: "上記月額はワイモバ親子割適用後（30GB：基本￥4,378－▲￥1,100 / 35GB：基本￥4,928－▲￥1,100）<br>14ヶ月目以降は通常料金<br>新規・MNP・番号移行・契約変更・プラン変更が対象（ワイモバ親子割の申し込みが必要）<br>家族割引サービスとおうち割 光セット(A)は併用不可<br><br>【備考】子どもと同一の家族割引サービスグループに加入した家族も、シンプル3 M / Lの加入で「ワイモバ親子割（家族）」として月額▲￥1,100になります（自動適用）"
+      },
+      {
+        carrier: "Ymobile", carrierLabel: "Y! mobile", plan: "ワイモバ親子割（シンプル3 L）",
+        ageMin: 5, ageMax: 18, ageLabel: "5~18歳",
+        strages: [{ giga: "35GB", price: 4378 }, { giga: "40GB（データ増量オプション）", price: 4928 }],
+        discounts: { family: [{ tier: 1, value: 1100 }], card: [{ tier: 1, value: 330 }, { tier: 2, value: 550 }], net: 1650 },
+        exclusiveFamilyNet: true,
+        deadline: "適用月から13ヶ月間",
+        memo: "上記月額はワイモバ親子割適用後（35GB：基本￥5,478－▲￥1,100 / 40GB：基本￥6,028－▲￥1,100）<br>10分国内かけ放題付き<br>14ヶ月目以降は通常料金<br>新規・MNP・番号移行・契約変更・プラン変更が対象（ワイモバ親子割の申し込みが必要）<br>家族割引サービスとおうち割 光セット(A)は併用不可<br><br>【備考】子どもと同一の家族割引サービスグループに加入した家族も、シンプル3 M / Lの加入で「ワイモバ親子割（家族）」として月額▲￥1,100になります（自動適用）"
       },
       {
         carrier: "Rakuten", carrierLabel: "Rakuten", plan: "最強こども割",
@@ -413,11 +450,11 @@
         net: 'auスマートバリュー',
       },
       UQ: {
-        family: '家族割プラス',
-        familyTier: tier => tier === 1 ? '（2回線）' : '（3回線以上）',
+        family: '家族セット割',
+        familyTier: () => '',
         card: 'au PAY カードお支払い割',
         cardTier: () => '',
-        net: 'auスマートバリュー',
+        net: '自宅セット割',
       },
       softbank: {
         family: 'みんな家族割',
@@ -425,6 +462,13 @@
         card: 'PayPayカード割',
         cardTier: () => '',
         net: 'おうち割 光セット',
+      },
+      Ymobile: {
+        family: '家族割引サービス',
+        familyTier: () => '（2回線目以降）',
+        card: 'PayPayカード割',
+        cardTier: tier => tier === 1 ? '（PayPayカード）' : '（PayPayカード ゴールド）',
+        net: 'おうち割 光セット(A)',
       },
       Rakuten: {
         family: '家族割引',
@@ -448,6 +492,10 @@
       const labels = discountLabels[p.carrier];
       let discountOptionsHtml = '';
 
+      // 家族割とネット割を同時に選べないプラン（Y!mobile、UQトクトクプラン2）は、両方に共通クラスを付けて排他にする
+      const fnExclClass = p.exclusiveFamilyNet ? ` fn-excl-${idx}` : '';
+      const fnExclHandler = p.exclusiveFamilyNet ? `handleTierExclusive(this, 'fn-excl-${idx}'); ` : '';
+
       if (p.discounts.family.length === 2) {
         discountOptionsHtml += p.discounts.family.map((t, i) => `
           <label class="checkbox-label">
@@ -459,7 +507,7 @@
         const t = p.discounts.family[0];
         discountOptionsHtml += `
           <label class="checkbox-label">
-            <input type="checkbox" class="discount-cb-${idx}" data-value="${t.value}" disabled onchange="updatePlanTotal(${idx})">
+            <input type="checkbox" class="discount-cb-${idx}${fnExclClass}" data-value="${t.value}" disabled onchange="${fnExclHandler}updatePlanTotal(${idx})">
             ${labels.family}${labels.familyTier(t.tier)}　▲￥${t.value.toLocaleString()}
           </label>`;
       }
@@ -483,7 +531,7 @@
       if (p.discounts.net !== null) {
         discountOptionsHtml += `
           <label class="checkbox-label">
-            <input type="checkbox" class="discount-cb-${idx}" data-value="${p.discounts.net}" disabled onchange="updatePlanTotal(${idx})">
+            <input type="checkbox" class="discount-cb-${idx}${fnExclClass}" data-value="${p.discounts.net}" disabled onchange="${fnExclHandler}updatePlanTotal(${idx})">
             ${labels.net}　▲￥${p.discounts.net.toLocaleString()}
           </label>`;
       }
