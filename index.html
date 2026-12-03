@@ -819,10 +819,8 @@
               <option value="MAX">ドコモMAX</option>
               <option value="MAXP">ドコモポイ活MAX</option>
               <option value="Pt20">ポイ活20</option>
-              <option value="mini">ドコモmini</option>
-              <option value="mini2">ドコモmini2（2026年12月1日から）</option>
-              <option value="ahamo">ahamo</option>
-              <option value="ahamo2">ahamo（2026年12月1日から）</option>
+              <option value="mini2">ドコモmini2</option>
+              <option value="ahamo2">ahamo</option>
             </optgroup>
             <optgroup label="年齢別プラン">
               <option value="age-oyako">スマホデビュープランU15（5~15歳）</option>
@@ -846,7 +844,6 @@
 
         <div class="section">
           <div style="font-size:0.78rem; color:#555; background:#fff8e1; border:1px solid #ffca28; border-radius:6px; padding:8px 10px;">
-            ※「ahamo（料金改定後）」と「ドコモmini2」は2026年12月1日に開始します。<br>
             ※「ドコモMAX 60歳以上割」（2026年10月1日提供開始）は「年齢別プラン」から選択できます。
           </div>
         </div>
@@ -934,8 +931,6 @@
                 onchange="optionRules(); updatePriceOptions();" disabled>かけ放題（ahamo）　￥1,100</label>
             <label class="checkbox-label"><input type="checkbox" id="mini2-tel" value="mini2Tel"
                 onchange="optionRules(); updatePriceOptions();" disabled>かけ放題（mini2、60歳以上のみ）　￥990</label>
-            <label class="checkbox-label"><input type="checkbox" id="ah-mega" value="ahMega"
-                onchange="optionRules(); updatePriceOptions();" disabled>ahamo大盛り　￥1,980</label>
             <label class="checkbox-label"><input type="checkbox" id="ah-pt" value="ahPt"
                 onchange="optionRules(); updatePriceOptions();" disabled>ahamoポイ活オプション　￥2,200</label>
             <hr style="width:100%; border:none; border-top:1px solid var(--border-color); margin:0;">
@@ -1550,9 +1545,7 @@
       'MAX': [{ value: 'MAXst1', text: '~1GB' }, { value: 'MAXst2', text: '1~3GB' }, { value: 'MAXst3', text: '無制限' }],
       'MAXP': [{ value: 'MAXPst', text: '無制限' }],
       'Pt20': [{ value: 'Pt20st1', text: '~20GB' }, { value: 'Pt20st2', text: '無制限' }],
-      'mini': [{ value: 'minist1', text: '4GB' }, { value: 'minist2', text: '10GB' }],
       'mini2': [{ value: 'mini2st1', text: '~6GB' }, { value: 'mini2st2', text: '~12GB' }],
-      'ahamo': [{ value: 'ahamost', text: '30GB' }],
       // 🔄 2026年12月1日のリニューアルにより30GB単一プランから3段階制（40GB/60GB/120GB）に変更
       'ahamo2': [{ value: 'ahamost1', text: '~40GB' }, { value: 'ahamost2', text: '40~60GB' }, { value: 'ahamost3', text: '60~120GB' }],
       // 📴 旧プラン（受付終了）：プラン検索タブの「受付終了プラン検索」（docomo）と同じ構成・金額
@@ -1574,7 +1567,7 @@
     };
 
     const priceList = {
-      'MAXst1': 5698, 'MAXst2': 6798, 'MAXst3': 8448, 'MAXPst': 11748, 'Pt20st1': 7898, 'Pt20st2': 9570, 'minist1': 2750, 'minist2': 3850, 'mini2st1': 3278, 'mini2st2': 4598, 'ahamost': 2970, 'ahamost1': 3135, 'ahamost2': 4125, 'ahamost3': 5115,
+      'MAXst1': 5698, 'MAXst2': 6798, 'MAXst3': 8448, 'MAXPst': 11748, 'Pt20st1': 7898, 'Pt20st2': 9570, 'mini2st1': 3278, 'mini2st2': 4598, 'ahamost1': 3135, 'ahamost2': 4125, 'ahamost3': 5115,
       'old-eximo-1': 4565, 'old-eximo-2': 5665, 'old-eximo-3': 7315,
       'old-eximopt-1': 10615,
       'old-irumo-1': 550, 'old-irumo-2': 2167, 'old-irumo-3': 2827, 'old-irumo-4': 3377,
@@ -1599,9 +1592,7 @@
       MAX: { family: [550, 1210], user: [110, 220], card: [220, 550], net: 1210, ene: 110 },
       MAXP: { family: [550, 1210], user: [110, 220], card: [220, 550], net: 1210, ene: 110 },
       Pt20: { family: [550, 1210], user: [], card: [220, 550], net: 1210, ene: 110 },
-      mini: { family: [], user: [], card: [220, 550], net: 1210, ene: 110 },
       mini2: { family: [550], user: [], card: [220, 550], net: 1210, ene: 110 },
-      ahamo: { family: [], user: [], card: [], net: null, ene: null },
       ahamo2: { family: [], user: [], card: [], net: null, ene: null },
 
       'old-eximo': { family: [550, 1100], user: [], card: [187], net: 1100, ene: null },
@@ -1704,7 +1695,7 @@
     }
 
     const optionPrices = {
-      '5mtel': 880, 'ed-tel': 1980, 'mail': 330, 'smart': 0, 'sec': 550, 'dval': 550, 'bst': 550, 'ks': 700, 'ah-tel': 1100, 'mini2-tel': 990, 'ah-mega': 1980, 'ah-pt': 2200
+      '5mtel': 880, 'ed-tel': 1980, 'mail': 330, 'smart': 0, 'sec': 550, 'dval': 550, 'bst': 550, 'ks': 700, 'ah-tel': 1100, 'mini2-tel': 990, 'ah-pt': 2200
     };
 
     // 📱 smartあんしん補償の対象機器（works.html「smartあんしん補償月額検索」の deviceData と同一内容）
@@ -1968,11 +1959,10 @@
       const opBst = document.getElementById('bst');
       const opKs = document.getElementById('ks');
       const opAhTel = document.getElementById('ah-tel');
-      const opAhMega = document.getElementById('ah-mega');
       const opAhPt = document.getElementById('ah-pt');
       const opMini2Tel = document.getElementById('mini2-tel');
 
-      const allOps = [op5mTel, opEdTel, opMail, opSmart, opSec, opKs, opDval, opBst, opAhTel, opAhMega, opAhPt, opMini2Tel];
+      const allOps = [op5mTel, opEdTel, opMail, opSmart, opSec, opKs, opDval, opBst, opAhTel, opAhPt, opMini2Tel];
 
       if (!planSelect || !planSelect.value) {
         allOps.forEach(op => { if (op) { op.checked = false; op.disabled = true; } });
@@ -1986,23 +1976,18 @@
       if (planSelect.value === 'MAX' || planSelect.value === 'MAXP' || planSelect.value === 'Pt20') {
         if (opMail) { opMail.checked = false; opMail.disabled = true; }
         if (opAhTel) { opAhTel.checked = false; opAhTel.disabled = true; }
-        if (opAhMega) { opAhMega.checked = false; opAhMega.disabled = true; }
         if (opAhPt) { opAhPt.checked = false; opAhPt.disabled = true; }
-      } else if (planSelect.value === 'mini' || planSelect.value === 'mini2') {
+      } else if (planSelect.value === 'mini2') {
         if (opAhTel) { opAhTel.checked = false; opAhTel.disabled = true; }
-        if (opAhMega) { opAhMega.checked = false; opAhMega.disabled = true; }
         if (opAhPt) { opAhPt.checked = false; opAhPt.disabled = true; }
-      } else if (planSelect.value === 'ahamo' || planSelect.value === 'ahamo2') {
+      } else if (planSelect.value === 'ahamo2') {
         if (op5mTel) { op5mTel.checked = false; op5mTel.disabled = true; }
         if (opEdTel) { opEdTel.checked = false; opEdTel.disabled = true; }
         if (opMail) { opMail.checked = false; opMail.disabled = true; }
-        // 🔄 2026年12月1日からの新ahamoでは「ahamo大盛り」は提供終了のため選択不可にする
-        if (planSelect.value === 'ahamo2' && opAhMega) { opAhMega.checked = false; opAhMega.disabled = true; }
       } else if (planSelect.value.indexOf('old-') === 0 || planSelect.value.indexOf('age-') === 0) {
         // 📴🎂 旧プラン・年齢別プランは ahamo 以外の docomo 通常プラン（MAX系）と同じオプション構成として扱う
         if (opMail) { opMail.checked = false; opMail.disabled = true; }
         if (opAhTel) { opAhTel.checked = false; opAhTel.disabled = true; }
-        if (opAhMega) { opAhMega.checked = false; opAhMega.disabled = true; }
         if (opAhPt) { opAhPt.checked = false; opAhPt.disabled = true; }
       }
 
